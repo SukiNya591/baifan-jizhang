@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="page_padding">14dp</dimen>
+    <dimen name="date_cell_width">52dp</dimen>
+    <dimen name="date_cell_height">66dp</dimen>
+    <!-- 日期格子左右外边距(与 item_date.xml 中保持一致) -->
+    <dimen name="date_cell_margin">4dp</dimen>
+    <!-- 日期行左侧留白。
+         不需要任何留白:选中日期前面本来就补了 SPAN_BEFORE 天(昨天、前天),
+         它们自然占住前两格,"今天"因此落在第三格,左侧也不会出现空档。 -->
+    <dimen name="date_row_lead_space">0dp</dimen>
+    <!-- 标题区距屏幕顶部的留白:14dp 基础上再下移约半个标题字高 -->
+    <dimen name="status_bar_space">36dp</dimen>
+</resources>

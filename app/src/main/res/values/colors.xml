@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- 品牌色:米饭暖黄 + 青瓷绿 -->
+    <color name="brand_primary">#FF2E7D6F</color>
+    <color name="brand_primary_container">#FFD7F0E9</color>
+    <color name="brand_on_primary_container">#FF093A32</color>
+    <color name="brand_secondary">#FFC97B2C</color>
+
+    <color name="surface">#FFFAF9F6</color>
+    <color name="surface_variant">#FFF1EFE9</color>
+    <color name="on_surface">#FF1C1B18</color>
+    <color name="on_surface_variant">#FF6C6A63</color>
+    <color name="outline">#FFE2DFD6</color>
+
+    <color name="text_faded">#FFB3B0A6</color>
+    <color name="date_today_bg">#FFD7F0E9</color>
+    <color name="amount_negative">#FFB3261E</color>
+    <!-- 未记录账单的金额颜色(蓝色) -->
+    <color name="amount_pending">#FF1565C0</color>
+    <color name="scrim">#CC000000</color>
+    <color name="ic_launcher_background">#B1D8F6</color>
+    <color name="income_green">#FF1E8E5A</color>
+    <color name="bar_goal_yellow">#FFE0A020</color>
+    <color name="bar_track">#FFE9E6DD</color>
+</resources>

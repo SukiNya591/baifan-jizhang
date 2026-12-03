@@ -1,0 +1,12 @@
+# 统一换行,避免 Windows/Linux 来回改动
+* text=auto eol=lf
+
+# 批处理脚本必须是 CRLF,否则 Windows 上双击可能跑不起来
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制
+*.jar binary
+*.png binary
+*.jpg binary
+*.apk binary

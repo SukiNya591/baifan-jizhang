@@ -1,0 +1,26 @@
+# Gradle / 构建产物
+.gradle/
+build/
+app/build/
+captures/
+*.log
+
+# 本机配置(含 SDK 路径、签名口令),绝对不要提交
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# 安装包:只提交 release/ 下的正式调试包
+*.apk
+*.aab
+!release/*.apk
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db

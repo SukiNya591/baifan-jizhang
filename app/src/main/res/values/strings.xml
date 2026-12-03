@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">白饭记账</string>
+    <string name="version_name">v2.2.0</string>
+
+    <!-- 底部导航 -->
+    <string name="nav_record">记账</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 记账页 -->
+    <string name="today">今天</string>
+    <string name="yesterday">昨天</string>
+    <string name="pick_date">选择日期</string>
+    <string name="back_to_today">回到今天</string>
+    <string name="back_to_today_done">已回到今天</string>
+    <string name="already_today">已经是今天了</string>
+    <string name="today_total_label">今日消费</string>
+    <string name="selected_total_label">当日消费</string>
+    <string name="today_hint">今天 · 点日期可切换</string>
+    <string name="other_day_hint">点日期或右上角按钮可切换</string>
+    <string name="no_record_hint">这一天还没有消费记录</string>
+    <string name="day_note_label">当日备注</string>
+    <string name="day_note_hint">这一天的情况,随便写点什么</string>
+
+    <!-- 分类 -->
+    <string name="cat_breakfast">早饭</string>
+    <string name="cat_lunch">午饭</string>
+    <string name="cat_dinner">晚饭</string>
+    <string name="cat_other_food">其他食品消费</string>
+    <string name="cat_other">其他消费</string>
+    <string name="cat_total_prefix">合计</string>
+
+    <!-- 记一笔 -->
+    <string name="add_expense">记一笔</string>
+    <string name="edit_expense">修改记录</string>
+    <string name="amount_label">金额(元)</string>
+    <string name="amount_hint">例如 15.5</string>
+    <string name="note_label">备注</string>
+    <string name="note_hint">备注点什么……</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="err_amount_empty">请输入金额</string>
+    <string name="err_amount_invalid">金额格式不对</string>
+    <string name="err_amount_zero">金额要大于 0</string>
+    <string name="confirm_delete">确定删除这条消费记录吗?</string>
+    <string name="saved">已保存</string>
+    <string name="deleted">已删除</string>
+    <string name="item_count">%1$d 笔</string>
+
+    <!-- 统计页 -->
+    <string name="stats_title">统计</string>
+    <string name="stats_month">本月消费</string>
+    <string name="stats_week">本周消费</string>
+    <string name="stats_today">今日消费</string>
+    <string name="stats_detail">分类与占比</string>
+    <string name="query">查询</string>
+    <string name="bills_title">%1$s · %2$s</string>
+    <string name="bills_summary">共 %1$d 笔 · 合计 %2$s</string>
+    <string name="bills_empty">该范围内没有记录</string>
+    <string name="bills_no_note">(无备注)</string>
+    <string name="close">关闭</string>
+    <string name="budget_title">花销与预算</string>
+    <string name="budget_set">设置</string>
+    <string name="budget_hint">未设置额度时显示 -- 且长条为灰色;超出额度后长条变红</string>
+    <string name="budget_no_limit">--</string>
+    <string name="budget_amount">%1$s / %2$s</string>
+    <string name="budget_dialog_title">设置预算额度</string>
+    <string name="budget_day">今天</string>
+    <string name="budget_week">本周</string>
+    <string name="budget_month">本月</string>
+    <string name="budget_input_hint">留空表示不设额度</string>
+    <string name="budget_saved">额度已保存</string>
+    <string name="budget_ok">未超额</string>
+    <string name="budget_over">超额%1$s(%2$d%%)</string>
+    <string name="pending_title">未记录账单</string>
+    <string name="pending_add">添加</string>
+    <string name="pending_hint">先记下金额,还不知道哪天会花;不计入任何统计</string>
+    <string name="pending_empty">暂无未记录账单</string>
+    <string name="pending_amount">金额</string>
+    <string name="pending_amount_hint">例如 128.50</string>
+    <string name="pending_note">备注</string>
+    <string name="pending_note_hint">备注点什么……</string>
+    <string name="pending_saved">已添加未记录账单</string>
+    <string name="pending_deleted">已删除</string>
+    <string name="pending_need_amount">请先填写金额</string>
+    <string name="pending_stats_banner">你有 %1$d 笔未记录账单</string>
+    <string name="pending_total">合计 %1$s</string>
+    <string name="pending_dialog_add">添加未记录账单</string>
+    <string name="pending_dialog_edit">修改未记录账单</string>
+    <string name="pending_convert">计入</string>
+    <string name="convert_title">计入账单</string>
+    <string name="convert_summary">把这笔 %1$s 计入消费记录</string>
+    <string name="convert_date">计入哪一天</string>
+    <string name="convert_pick_date">选日期</string>
+    <string name="convert_category">计入哪个分类</string>
+    <string name="convert_note">备注(可不填)</string>
+    <string name="convert_done">已计入 %1$s</string>
+    <string name="convert_failed">计入失败</string>
+    <string name="stats_tap_hint">点上面的本月 / 本周 / 今日可切换统计范围</string>
+    <string name="stats_scope_month">按月统计 · %1$s</string>
+    <string name="stats_scope_week">按周统计 · %1$s</string>
+    <string name="stats_scope_today">按日统计 · %1$s</string>
+    <string name="stats_no_data">暂无消费记录</string>
+    <string name="stats_month_range">%1$s 月</string>
+
+    <!-- 设置页 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">背景</string>
+    <string name="settings_bg_record">记账页背景</string>
+    <string name="settings_bg_stats">统计页背景</string>
+    <string name="settings_bg_settings">设置页背景</string>
+    <string name="settings_bg_hint">选一张图片作为背景,会自动压暗以保证文字清晰</string>
+    <string name="settings_bg_none">默认(无背景图)</string>
+    <string name="settings_bg_opacity">背景透明度</string>
+    <string name="settings_bg_opacity_desc">数值越大背景图越清楚,但文字对比度会降低</string>
+    <string name="settings_card_opacity">文本框透明度</string>
+    <string name="settings_card_opacity_desc">数值越大卡片越透,能看到更多背景图</string>
+    <string name="scrim_percent">%1$d%%</string>
+    <string name="settings_bg_pick">选择图片</string>
+    <string name="settings_bg_clear">移除背景</string>
+    <string name="settings_bg_done">背景已更新</string>
+    <string name="settings_bg_cleared">背景已移除</string>
+    <string name="settings_bg_failed">图片读取失败,换一张试试</string>
+    <string name="settings_data">数据</string>
+    <string name="settings_export">导出数据</string>
+    <string name="settings_export_desc">把全部账目与背景设置导出成一个文件,便于备份</string>
+    <string name="settings_save_as">另存数据</string>
+    <string name="settings_save_as_desc">先给一份文件命名,之后每次改动都会自动保存进去,不必反复导出</string>
+    <string name="settings_save_as_choose">选择文件</string>
+    <string name="auto_save_on">自动保存已开启</string>
+    <string name="auto_save_time">上次保存:%1$s</string>
+    <string name="auto_save_none">未保存有效数据</string>
+    <string name="auto_save_failed">未保存有效数据</string>
+    <string name="auto_save_done">已自动保存</string>
+    <string name="settings_import">导入数据</string>
+    <string name="settings_import_desc">从导出的文件恢复,可选择覆盖或合并</string>
+    <string name="settings_clear_all">清空全部数据</string>
+    <string name="settings_clear_all_desc">删除本机所有账目,此操作不可撤销</string>
+    <string name="settings_about">关于本软件</string>
+    <string name="export_success">已导出到 %1$s</string>
+    <string name="export_failed">导出失败:%1$s</string>
+    <string name="import_success">导入完成,共 %1$d 条记录</string>
+    <string name="import_failed">导入失败:%1$s</string>
+    <string name="import_confirm_title">导入方式</string>
+    <string name="import_confirm_msg">覆盖:清空现有数据后导入。
+合并:保留现有数据,追加导入的账目。</string>
+    <string name="import_overwrite">覆盖</string>
+    <string name="import_merge">合并</string>
+    <string name="clear_confirm_title">清空全部数据</string>
+    <string name="clear_confirm_msg">将删除本机所有账目记录(背景设置保留),此操作不可撤销。确定继续?</string>
+    <string name="cleared">数据已清空</string>
+    <string name="unknown_error">未知错误</string>
+
+    <!-- 崩溃反馈 -->
+    <string name="crash_title">崩溃信息</string>
+    <string name="crash_hint">出错了 —— 请把下面的内容发给作者</string>
+    <string name="crash_copy">复制异常信息</string>
+    <string name="crash_copied">已复制,粘贴发给作者即可</string>
+    <string name="crash_copy_failed">复制失败,请手动选择文本</string>
+    <string name="crash_close">关闭并清空记录</string>
+    <string name="crash_dialog_title">出错了</string>
+    <string name="crash_dialog_msg">白饭记账遇到了一个错误。点“复制异常信息”后发给作者,能帮我快速修好。</string>
+    <string name="crash_none">没有找到崩溃记录。</string>
+    <string name="crash_ok">知道了</string>
+
+    <!-- 关于 -->
+    <string name="about_title">关于白饭记账 v2.2.0</string>
+    <string name="about_author_label">作者</string>
+    <string name="about_author">苏清月ヤ</string>
+    <string name="about_bilibili">BiliBili:669445733</string>
+    <string name="about_copyright_title">版权与许可</string>
+    <string name="about_copyright">© 2026 苏清月ヤ</string>
+    <string name="about_license_1">允许个人使用、修改与再分发</string>
+    <string name="about_license_2">禁止任何形式商用</string>
+    <string name="about_license_3">修改或再分发时须保留原作者署名</string>
+    <string name="about_contact_title">反馈与联系</string>
+    <string name="about_qq_group">QQ群:333614172</string>
+    <string name="about_qq_personal">个人QQ:1978664299</string>
+    <string name="about_qq_note">(添加个人QQ时请注明目的)</string>
+    <string name="about_disclaimer_title">免责声明</string>
+    <string name="about_disclaimer_1">软件由 Deepseek Harness AI 制作</string>
+    <string name="about_disclaimer_2">AI 生成内容不代表作者观点</string>
+    <string name="about_disclaimer_3">仅供个人学习与交流,请勿用于商业或违法用途</string>
+
+    <!-- ============ v1.12.0 收入 ============ -->
+    <string name="mode_expense">今日消费</string>
+    <string name="mode_income">今日收入</string>
+    <string name="income_total_label">今日收入</string>
+    <string name="selected_income_label">当日收入</string>
+    <string name="add_income">记一笔收入</string>
+    <string name="edit_income">修改收入</string>
+    <string name="income_amount_label">金额(元)</string>
+    <string name="income_note_hint">比如工资、奖金、红包……</string>
+    <string name="income_empty">这一天还没有收入记录</string>
+    <string name="income_summary_none">还没有收入记录</string>
+    <string name="confirm_delete_income">确定删除这条收入记录吗?</string>
+    <string name="income_saved">已记录收入</string>
+    <string name="income_count">收入 %1$d 笔</string>
+
+    <!-- ============ v1.12.0 统计页选项卡 ============ -->
+    <string name="tab_expense">支出</string>
+    <string name="tab_income">收入</string>
+    <string name="tab_both">收支并计</string>
+    <string name="stats_month_income">本月收入</string>
+    <string name="stats_week_income">本周收入</string>
+    <string name="stats_today_income">今日收入</string>
+    <string name="stats_income_title">收入明细</string>
+    <string name="stats_income_scope">收入明细 · %1$s</string>
+    <string name="stats_income_empty">该范围内没有收入记录</string>
+    <string name="stats_income_row">收入</string>
+    <string name="stats_income_hint">收入明细直接列在下面,不用再点查询</string>
+    <string name="stats_income_of_both">收入 %1$s</string>
+    <string name="stats_income_share">占比 %1$d%%</string>
+
+    <!-- ============ v1.12.0 支出倾向 / 收入倾向 ============ -->
+    <string name="budget_title_income">收入倾向</string>
+    <string name="budget_goal_set">设置目标</string>
+    <string name="budget_goal_dialog_title">设置收入目标</string>
+    <string name="budget_goal_hint">留空表示不设目标</string>
+    <string name="budget_target">目标 %1$s</string>
+    <string name="budget_goal_none">未设目标</string>
+    <string name="budget_goal_reached">已达目标 +%1$s</string>
+    <string name="budget_goal_pending">距目标 %1$s</string>
+    <string name="budget_mode_title">选择倾向</string>
+    <string name="budget_mode_expense">支出倾向(花销与预算)</string>
+    <string name="budget_mode_income">收入倾向(净收入统计)</string>
+    <string name="budget_mode_saved">倾向已切换</string>
+    <string name="budget_goal_saved">目标已保存</string>
+    <string name="budget_hint_income">净收入 = 收入 − 花销;没到目标时黄条从左往右长,达到目标后整条变绿</string>
+    <string name="income_line">收入 %1$s · 结余 %2$s</string>
+    <string name="income_net_line">净收入 %1$s / 目标 %2$s</string>
+    <string name="income_net_only">净收入 %1$s / --</string>
+    <!-- ============ v2.1.0 收支并计统计开关 ============ -->
+    <string name="stats_net_title">净收入</string>
+    <string name="net_card_line">收入 %1$s · 花销 %2$s</string>
+    <string name="settings_both_title">收支并计统计</string>
+    <string name="settings_both_desc">统计页切到「收支并计」时,除了分类与占比,还要显示下面哪些内容;收入倾向(净收入)和花销与预算都可以单独关掉,都关掉就只剩分类与占比。</string>
+    <string name="settings_both_expense">花销与预算</string>
+    <string name="settings_both_income">净收入(收入倾向)</string>
+</resources>
