@@ -1,5 +1,6 @@
 package com.suqingyue.baifan;
 
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -34,6 +35,7 @@ public class SettingsFragment extends Fragment {
     private View cardAppearance;
     private View cardData;
     private View cardStats;
+    private View cardUpdate;
     private SwitchCompat switchBothExpense;
     private MaterialSwitch switchBothIncome;
     private TextView txtAutoSave;
@@ -137,6 +139,8 @@ public class SettingsFragment extends Fragment {
         cardAppearance = view.findViewById(R.id.card_appearance);
         cardData = view.findViewById(R.id.card_data);
         cardStats = view.findViewById(R.id.card_stats);
+        cardUpdate = view.findViewById(R.id.card_update);
+        buildUpdateLog(view);
         txtAutoSave = view.findViewById(R.id.txt_auto_save);
         seekScrim = view.findViewById(R.id.seek_scrim);
         txtScrimValue = view.findViewById(R.id.txt_scrim_value);
@@ -229,7 +233,79 @@ public class SettingsFragment extends Fragment {
         if (!isAdded()) {
             return;
         }
-        Ui.applyCardAlpha(requireContext(), cardAppearance, cardData, cardStats);
+        Ui.applyCardAlpha(requireContext(), cardAppearance, cardData, cardStats, cardUpdate);
+    }
+
+    /**
+     * 更新内容:版本号当大标题,下面分条列出改动,最新的版本排在最上面。
+     *
+     * 说明文字控制在两行以内,保持"便条"的感觉。
+     */
+    private void buildUpdateLog(View root) {
+        LinearLayout list = root.findViewById(R.id.update_list);
+        if (list == null) {
+            return;
+        }
+        list.removeAllViews();
+
+        final String[][] versions = {
+                {"2.3.0", "2026-12-04"},
+                {"2.2.0", "2026-11-24"},
+                {"2.1.0", "2026-11-24"},
+                {"2.0.0", "2026-11-24"},
+                {"1.12.0", "2026-11-24"},
+                {"1.11.0", "2026-10-10"},
+        };
+        final int[] itemArrays = {
+                R.array.update_230,
+                R.array.update_220,
+                R.array.update_210,
+                R.array.update_200,
+                R.array.update_1120,
+                R.array.update_1110,
+        };
+
+        float density = getResources().getDisplayMetrics().density;
+        for (int i = 0; i < versions.length; i++) {
+            String version = versions[i][0];
+            String date = versions[i][1];
+
+            // 版本号大标题 + 日期
+            LinearLayout head = new LinearLayout(requireContext());
+            head.setOrientation(LinearLayout.HORIZONTAL);
+            head.setGravity(android.view.Gravity.BOTTOM);
+            head.setPadding(0, i == 0 ? 0 : Math.round(14 * density), 0, 0);
+
+            TextView txtVersion = new TextView(requireContext());
+            txtVersion.setText("v" + version);
+            txtVersion.setTextSize(20);
+            txtVersion.setTypeface(null, Typeface.BOLD);
+            txtVersion.setTextColor(requireContext().getColor(R.color.brand_primary));
+            head.addView(txtVersion);
+
+            TextView txtDate = new TextView(requireContext());
+            txtDate.setText(date);
+            txtDate.setTextSize(11);
+            txtDate.setTextColor(requireContext().getColor(R.color.text_faded));
+            LinearLayout.LayoutParams dateLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            dateLp.leftMargin = Math.round(8 * density);
+            dateLp.bottomMargin = Math.round(3 * density);
+            head.addView(txtDate, dateLp);
+            list.addView(head);
+
+            // 分条写改动
+            for (String item : getResources().getStringArray(itemArrays[i])) {
+                TextView line = new TextView(requireContext());
+                line.setText("· " + item);
+                line.setTextSize(13);
+                line.setTextColor(requireContext().getColor(R.color.on_surface_variant));
+                line.setLineSpacing(Math.round(2 * density), 1f);
+                line.setPadding(0, Math.round(4 * density), 0, 0);
+                list.addView(line);
+            }
+        }
     }
 
     private void refresh() {

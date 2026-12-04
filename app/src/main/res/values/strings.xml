@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">白饭记账</string>
-    <string name="version_name">v2.2.0</string>
+    <string name="version_name">v2.3.0</string>
 
     <!-- 底部导航 -->
     <string name="nav_record">记账</string>
@@ -166,7 +166,7 @@
     <string name="crash_ok">知道了</string>
 
     <!-- 关于 -->
-    <string name="about_title">关于白饭记账 v2.2.0</string>
+    <string name="about_title">关于白饭记账 v2.3.0</string>
     <string name="about_author_label">作者</string>
     <string name="about_author">苏清月ヤ</string>
     <string name="about_bilibili">BiliBili:669445733</string>
@@ -236,7 +236,55 @@
     <string name="stats_net_title">净收入</string>
     <string name="net_card_line">收入 %1$s · 花销 %2$s</string>
     <string name="settings_both_title">收支并计统计</string>
-    <string name="settings_both_desc">统计页切到「收支并计」时,除了分类与占比,还要显示下面哪些内容;收入倾向(净收入)和花销与预算都可以单独关掉,都关掉就只剩分类与占比。</string>
-    <string name="settings_both_expense">花销与预算</string>
-    <string name="settings_both_income">净收入(收入倾向)</string>
+    <string name="settings_both_desc">统计页切到「收支并计」时,除了分类与占比,还要显示下面哪些内容;净支出（支出倾向）和净收入（收入倾向）都可以单独关掉,都关掉就只剩分类与占比。</string>
+    <string name="settings_both_expense">净支出（支出倾向）</string>
+    <string name="settings_both_income">净收入（收入倾向）</string>
+
+    <!-- 2.3.0:统计口径与更新内容 -->
+    <string name="stats_budget_title_expense">支出统计</string>
+    <string name="stats_budget_title_net">净支出</string>
+    <string name="stats_income_card_title">收入统计</string>
+    <string name="budget_hint_net">净支出 = 花销 − 收入;收支并计时收入会抵消一部分花销</string>
+    <string name="budget_hint_income_total">只比较收入与目标,不扣除花销</string>
+    <string name="income_total_line">收入 %1$s / 目标 %2$s</string>
+    <string name="income_total_only">收入 %1$s / --</string>
+    <string name="budget_covered">收入已抵消花销</string>
+    <string name="expense_card_line">花销 %1$s · 收入 %2$s</string>
+    <string name="update_log_title">更新内容</string>
+    <string name="update_log_hint">最新的版本排在最上面</string>
+
+    <string-array name="update_230">
+        <item>收支并计新增「净支出」:收入会抵消一部分花销</item>
+        <item>收支并计里「净收入」同样按 收入 − 花销 计算</item>
+        <item>「收入」页改为总收入统计,不再扣除花销,卡片名叫「收入统计」</item>
+        <item>统计页预算卡标题更清楚:支出统计 / 净支出 / 收入统计 / 净收入</item>
+        <item>设置页「关于本软件」下面新增「更新内容」</item>
+    </string-array>
+
+    <string-array name="update_220">
+        <item>收入记录的右边加了修改(铅笔)和删除(垃圾桶)按钮</item>
+        <item>点收入金额不再弹编辑框,只能点那两个按钮</item>
+        <item>修复净收入长条:达到目标后整条从左边开始变绿</item>
+    </string-array>
+
+    <string-array name="update_210">
+        <item>设置里新增「收支并计统计」,可自选显示净支出与净收入</item>
+        <item>统计页的「收入倾向」改叫「净收入」</item>
+        <item>修复设置页数据卡、统计页净收入卡的文字框透明度不跟随设置的问题</item>
+    </string-array>
+
+    <string-array name="update_200">
+        <item>版本号升级到 2.0.0</item>
+        <item>统计页支持支出 / 收入 / 收支并计三个选项卡</item>
+    </string-array>
+
+    <string-array name="update_1120">
+        <item>新增收入记账与收入统计</item>
+        <item>记账页顶部可切换「今日消费 / 今日收入」</item>
+        <item>未记录账单与当日备注的位置对调</item>
+    </string-array>
+
+    <string-array name="update_1110">
+        <item>第一版:按日期记账、分类统计、预算额度、未记录账单、数据备份</item>
+    </string-array>
 </resources>

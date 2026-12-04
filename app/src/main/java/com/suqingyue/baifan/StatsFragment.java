@@ -31,10 +31,10 @@ import java.util.Map;
  * 「分类与占比」按当前选项卡显示:支出时是分类占比,收入时直接列出收入明细,
  * 收支并计时在分类占比下面单开一行收入。
  *
- * 「花销与预算」有两种倾向,由右侧按钮切换:
- *   开销倾向:三行比较 花销 / 额度;
- *   收入倾向:三行比较 净收入(收入 − 花销) / 目标,达到目标前长条为黄色,
- *            超过目标的部分为绿色。
+ * 两张预算卡的含义跟着选项卡走(见 refreshBudgets):
+ *   支出 → 「支出统计」花销 / 额度,收入不参与;
+ *   收入 → 「收入统计」总收入 / 目标,不扣花销;
+ *   收支并计 → 「净支出」与「净收入」,两者都按 收入 − 花销 互相抵消。
  */
 public class StatsFragment extends Fragment {
 
@@ -82,6 +82,10 @@ public class StatsFragment extends Fragment {
     private TextView txtPendingBanner;
     private View btnBudgetExpense;
     private View btnBudgetIncome;
+    private TextView txtBudgetTitle;
+    private TextView txtBudgetHint;
+    private TextView txtBudgetIncomeTitle;
+    private TextView txtBudgetIncomeHint;
     /** 花销与预算:今天 / 本周 / 本月 三行 */
     private final View[] budgetRows = new View[3];
     /** 收入倾向:今天 / 本周 / 本月 三行 */
@@ -144,6 +148,10 @@ public class StatsFragment extends Fragment {
         btnBudgetExpense.setOnClickListener(v -> openBudgetDialog(Budget.KIND_DAY, false));
         btnBudgetIncome = view.findViewById(R.id.btn_budget_income);
         btnBudgetIncome.setOnClickListener(v -> openBudgetDialog(Budget.KIND_DAY, true));
+        txtBudgetTitle = view.findViewById(R.id.txt_budget_title);
+        txtBudgetHint = view.findViewById(R.id.txt_budget_hint);
+        txtBudgetIncomeTitle = view.findViewById(R.id.txt_budget_income_title);
+        txtBudgetIncomeHint = view.findViewById(R.id.txt_budget_income_hint);
         buildBudgetRows();
 
         refresh();
@@ -322,10 +330,11 @@ public class StatsFragment extends Fragment {
     }
 
     /**
-     * 两张预算卡由上方选项卡决定显示哪一张:
-     *   支出 → 只显示「花销与预算」;
-     *   收入 → 只显示「净收入」;
-     *   收支并计 → 按设置里的「收支并计统计」两个开关决定,可以都不显示。
+     * 两张预算卡的含义随选项卡变化:
+     *   支出     → 「支出统计」,只比较花销与额度,收入完全不参与;
+     *   收入     → 「收入统计」,只比较总收入与目标,不扣花销;
+     *   收支并计 → 「净支出」与「净收入」,两者都按 收入 − 花销 的口径互相抵消;
+     *              是否显示由设置里「收支并计统计」的两个开关决定,可以都不显示。
      */
     private void refreshBudgets() {
         boolean showExpense;
@@ -340,6 +349,22 @@ public class StatsFragment extends Fragment {
             showExpense = StatsPrefs.showExpenseInBoth(requireContext());
             showIncome = StatsPrefs.showIncomeInBoth(requireContext());
         }
+        boolean both = tab == TAB_BOTH;
+        if (txtBudgetTitle != null) {
+            txtBudgetTitle.setText(both
+                    ? R.string.stats_budget_title_net : R.string.stats_budget_title_expense);
+        }
+        if (txtBudgetHint != null) {
+            txtBudgetHint.setText(both ? R.string.budget_hint_net : R.string.budget_hint);
+        }
+        if (txtBudgetIncomeTitle != null) {
+            txtBudgetIncomeTitle.setText(both
+                    ? R.string.stats_net_title : R.string.stats_income_card_title);
+        }
+        if (txtBudgetIncomeHint != null) {
+            txtBudgetIncomeHint.setText(both
+                    ? R.string.budget_hint_income : R.string.budget_hint_income_total);
+        }
         if (cardBudget != null) {
             cardBudget.setVisibility(showExpense ? View.VISIBLE : View.GONE);
         }
@@ -351,11 +376,15 @@ public class StatsFragment extends Fragment {
     }
 
     /**
-     * 花销与预算:今天 / 本周 / 本月的支出与额度。
+     * 支出卡:今天 / 本周 / 本月。
+     *
+     *   支出页   → 比较「花销」与额度;
+     *   收支并计 → 比较「净支出 = 花销 − 收入」与额度,收入会抵消一部分花销,
+     *              抵消完还有剩就按 0 算,并提示「收入已抵消花销」。
      *
      *   未设额度 → 右侧显示 --,长条整体灰色;
-     *   花销 ≤ 额度 → 整条绿色,长度 = 花销 / 额度;
-     *   花销 > 额度 → 整条铺满,左侧红色 = 超额 / 额度,百分比显示真实超额比例。
+     *   值 ≤ 额度 → 整条绿色,长度 = 值 / 额度;
+     *   值 > 额度 → 整条铺满,左侧红色 = 超额 / 额度,百分比显示真实超额比例。
      */
     private void refreshExpenseBudgets() {
         String today = Dates.todayString();
@@ -366,6 +395,7 @@ public class StatsFragment extends Fragment {
         };
         int[] kinds = {Budget.KIND_DAY, Budget.KIND_WEEK, Budget.KIND_MONTH};
         int gray = requireContext().getColor(R.color.outline);
+        boolean netMode = tab == TAB_BOTH;
 
         for (int i = 0; i < kinds.length; i++) {
             View row = budgetRows[i];
@@ -375,6 +405,9 @@ public class StatsFragment extends Fragment {
             String from = ranges[i * 2];
             String to = ranges[i * 2 + 1];
             double spent = db.totalRange(from, to);
+            double income = netMode ? db.totalIncomeRange(from, to) : 0;
+            // 收支并计:收入抵扣花销,抵扣完按 0 计
+            double value = netMode ? Math.max(0, spent - income) : spent;
 
             TextView amount = row.findViewById(R.id.txt_budget_amount);
             TextView status = row.findViewById(R.id.txt_budget_status);
@@ -386,12 +419,17 @@ public class StatsFragment extends Fragment {
             if (setButton != null) {
                 setButton.setText(R.string.budget_set);
             }
-            // 花销卡不显示收入行(收入在「收入倾向」那张卡里看)
+            // 支出页不显示收入行;收支并计时补一行「花销 X · 收入 Y」说明抵扣依据
             if (incomeLine != null) {
-                incomeLine.setVisibility(View.GONE);
+                if (netMode) {
+                    incomeLine.setVisibility(View.VISIBLE);
+                    incomeLine.setText(getString(R.string.expense_card_line,
+                            Dates.moneyShort(spent), Dates.moneyShort(income)));
+                } else {
+                    incomeLine.setVisibility(View.GONE);
+                }
             }
 
-            // ---------------- 花销与预算 ----------------
             double limit = Budget.get(requireContext(), kinds[i]);
             LinearProgressIndicator green = row.findViewById(R.id.progress_budget_green);
             LinearProgressIndicator red = row.findViewById(R.id.progress_budget_red);
@@ -400,7 +438,7 @@ public class StatsFragment extends Fragment {
             if (limit <= 0) {
                 // 未设额度:一条灰条,数字显示 --
                 amount.setText(getString(R.string.budget_amount,
-                        Dates.moneyShort(spent), getString(R.string.budget_no_limit)));
+                        Dates.moneyShort(value), getString(R.string.budget_no_limit)));
                 if (status != null) {
                     status.setText("");
                 }
@@ -415,15 +453,30 @@ public class StatsFragment extends Fragment {
             }
 
             amount.setText(getString(R.string.budget_amount,
-                    Dates.moneyShort(spent), Dates.moneyShort(limit)));
+                    Dates.moneyShort(value), Dates.moneyShort(limit)));
 
             if (green != null) {
                 green.setIndicatorColor(requireContext().getColor(R.color.brand_primary));
             }
 
-            if (spent <= limit) {
-                // 额度内:整条绿色,长度按花销占额度的比例
-                int filled = (int) Math.round(spent / limit * 100);
+            if (netMode && value <= 0 && spent > 0) {
+                // 收入把花销全抵掉了
+                if (green != null) {
+                    green.setProgressCompat(0, false);
+                }
+                if (red != null) {
+                    red.setVisibility(View.GONE);
+                }
+                if (status != null) {
+                    status.setText(R.string.budget_covered);
+                    status.setTextColor(requireContext().getColor(R.color.income_green));
+                }
+                continue;
+            }
+
+            if (value <= limit) {
+                // 额度内:整条绿色,长度按占额度的比例
+                int filled = (int) Math.round(value / limit * 100);
                 if (green != null) {
                     green.setProgressCompat(Math.min(100, filled), false);
                 }
@@ -437,7 +490,7 @@ public class StatsFragment extends Fragment {
             } else {
                 // 超额:整条铺满。红色 = 超额占额度的比例,其余为绿色。
                 // 条长封顶 100%,但文字里的百分比显示真实比例(可以超过 100%)。
-                double overRatio = (spent - limit) / limit;
+                double overRatio = (value - limit) / limit;
                 int overPercent = (int) Math.round(overRatio * 100);
                 int redBarPercent = Math.min(100, overPercent);
                 if (green != null) {
@@ -449,7 +502,7 @@ public class StatsFragment extends Fragment {
                 }
                 if (status != null) {
                     status.setText(getString(R.string.budget_over,
-                            Dates.moneyShort(spent - limit), overPercent));
+                            Dates.moneyShort(value - limit), overPercent));
                     status.setTextColor(requireContext().getColor(R.color.amount_negative));
                 }
             }
@@ -457,10 +510,13 @@ public class StatsFragment extends Fragment {
     }
 
     /**
-     * 净收入:今天 / 本周 / 本月的 收入 − 花销 与目标。
+     * 收入卡:今天 / 本周 / 本月。
+     *
+     *   收入页   → 「收入统计」,只比较总收入与目标,不扣花销;
+     *   收支并计 → 「净收入 = 收入 − 花销」与目标,花销会抵消一部分收入。
      *
      *   未设目标 → 右侧显示 --,长条整体灰色;
-     *   目标内 → 黄色段 = 净收入 / 目标(从最左端开始),提示距目标还差多少;
+     *   目标内 → 黄色段 = 值 / 目标(从最左端开始),提示距目标还差多少;
      *   达/超目标 → 整条从最左端铺满绿色,提示超出多少。
      */
     private void refreshIncomeBudgets() {
@@ -471,6 +527,7 @@ public class StatsFragment extends Fragment {
                 Dates.monthStart(today), Dates.monthEnd(today), // 本月
         };
         int[] kinds = {Budget.KIND_DAY, Budget.KIND_WEEK, Budget.KIND_MONTH};
+        boolean netMode = tab == TAB_BOTH;
 
         for (int i = 0; i < kinds.length; i++) {
             View row = budgetIncomeRows[i];
@@ -480,8 +537,9 @@ public class StatsFragment extends Fragment {
             String from = ranges[i * 2];
             String to = ranges[i * 2 + 1];
             double income = db.totalIncomeRange(from, to);
-            double spent = db.totalRange(from, to);
-            double net = income - spent;
+            double spent = netMode ? db.totalRange(from, to) : 0;
+            // 收入页看总收入;收支并计看净收入(扣掉花销)
+            double value = netMode ? income - spent : income;
             double target = Budget.getTarget(requireContext(), kinds[i]);
 
             TextView amount = row.findViewById(R.id.txt_budget_amount);
@@ -495,13 +553,19 @@ public class StatsFragment extends Fragment {
                 setButton.setText(R.string.budget_goal_set);
             }
             if (extraLine != null) {
-                extraLine.setVisibility(View.VISIBLE);
-                extraLine.setText(getString(R.string.net_card_line,
-                        Dates.moneyShort(income), Dates.moneyShort(spent)));
+                if (netMode) {
+                    extraLine.setVisibility(View.VISIBLE);
+                    extraLine.setText(getString(R.string.net_card_line,
+                            Dates.moneyShort(income), Dates.moneyShort(spent)));
+                } else {
+                    extraLine.setVisibility(View.GONE);
+                }
             }
 
             if (target <= 0) {
-                amount.setText(getString(R.string.income_net_only, Dates.moneyShort(net)));
+                amount.setText(getString(netMode
+                                ? R.string.income_net_only : R.string.income_total_only,
+                        Dates.moneyShort(value)));
                 if (status != null) {
                     status.setText("");
                 }
@@ -509,22 +573,23 @@ public class StatsFragment extends Fragment {
                 continue;
             }
 
-            amount.setText(getString(R.string.income_net_line,
-                    Dates.moneyShort(net), Dates.moneyShort(target)));
-            if (net <= 0) {
-                // 还没赚到净收入:整条灰色,提示还差多少
+            amount.setText(getString(netMode
+                            ? R.string.income_net_line : R.string.income_total_line,
+                    Dates.moneyShort(value), Dates.moneyShort(target)));
+            if (value <= 0) {
+                // 还没赚到(净)收入:整条灰色,提示还差多少
                 showSplitBar(row, 0, 0);
                 if (status != null) {
                     status.setText(getString(R.string.budget_goal_pending,
-                            Dates.moneyShort(target - net)));
+                            Dates.moneyShort(target - value)));
                     status.setTextColor(requireContext().getColor(R.color.on_surface_variant));
                 }
-            } else if (net < target) {
-                // 目标内:黄色段 = 净收入 / 目标,剩下的部分是底色
-                showSplitBar(row, net / target, 0);
+            } else if (value < target) {
+                // 目标内:黄色段 = 值 / 目标,剩下的部分是底色
+                showSplitBar(row, value / target, 0);
                 if (status != null) {
                     status.setText(getString(R.string.budget_goal_pending,
-                            Dates.moneyShort(target - net)));
+                            Dates.moneyShort(target - value)));
                     status.setTextColor(requireContext().getColor(R.color.on_surface_variant));
                 }
             } else {
@@ -532,7 +597,7 @@ public class StatsFragment extends Fragment {
                 showSplitBar(row, 0, 1);
                 if (status != null) {
                     status.setText(getString(R.string.budget_goal_reached,
-                            Dates.moneyShort(net - target)));
+                            Dates.moneyShort(value - target)));
                     status.setTextColor(requireContext().getColor(R.color.income_green));
                 }
             }
