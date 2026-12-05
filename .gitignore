@@ -11,10 +11,9 @@ keystore.properties
 *.jks
 *.keystore
 
-# 安装包:只提交 release/ 下的正式调试包
+# 安装包只放 Release 附件,不进仓库
 *.apk
 *.aab
-!release/*.apk
 
 # IDE
 .idea/
